@@ -618,7 +618,7 @@ const CustomersPage = () => {
                         <Input placeholder="Search name, phone, address..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-10 h-11 bg-gray-50/50 border-gray-100 rounded-xl focus:bg-white transition-all" />
                     </div>
                     <Select value={statusFilter} onValueChange={setStatusFilter}>
-                        <SelectTrigger className="w-[180px] h-11 bg-gray-50/50 border-gray-100 rounded-xl"><SelectValue placeholder="All Status" /></SelectTrigger>
+                        <SelectTrigger className="w-full md:w-[180px] h-11 bg-gray-50/50 border-gray-100 rounded-xl"><SelectValue placeholder="All Status" /></SelectTrigger>
                         <SelectContent className="rounded-xl">
                         <SelectItem value="all">All Status</SelectItem>
                         {customerStatuses.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}

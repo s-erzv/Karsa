@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { cn } from '@/lib/utils';
 import { useAuth } from '../contexts/AuthContext';
@@ -27,7 +28,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { toast } from 'react-hot-toast';
-import { Loader2, Package, RefreshCw, FileText, Search, User } from 'lucide-react'; 
+import { Loader2, Package, RefreshCw, FileText, Search } from 'lucide-react'; 
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
@@ -36,6 +37,7 @@ import { motion } from 'framer-motion';
 
 const StockAndGalonPage = () => {
   const { companyId, userProfile } = useAuth();
+  const navigate = useNavigate();
   const [products, setProducts] = useState([]);
   const [debts, setDebts] = useState([]);
   const [selectedProductId, setSelectedProductId] = useState(null);

@@ -168,7 +168,7 @@ const CentralOrderPage = () => {
         <Card className="p-6 border-0 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.05)] bg-white/70 backdrop-blur-xl rounded-[2rem] flex items-center gap-6">
             <div className="flex items-center gap-3 text-xs font-bold text-slate-400 uppercase tracking-widest whitespace-nowrap"><Filter className="h-4 w-4 text-primary" /> Product Filter:</div>
             <Select value={selectedProductId} onValueChange={setSelectedProductId}>
-                <SelectTrigger className="w-[300px] h-11 bg-white border-slate-100 rounded-xl font-bold text-slate-900"><SelectValue placeholder="All Products" /></SelectTrigger>
+                <SelectTrigger className="w-full md:w-[300px] h-11 bg-white border-slate-100 rounded-xl font-bold text-slate-900"><SelectValue placeholder="All Products" /></SelectTrigger>
                 <SelectContent className="rounded-xl p-2">{products.map(p => <SelectItem key={p.id} value={p.id} className="rounded-lg">{p.name}</SelectItem>)}<SelectItem value="all">All Products</SelectItem></SelectContent>
             </Select>
         </Card>

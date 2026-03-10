@@ -397,7 +397,7 @@ const EditProductPage = () => {
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-1 sm:grid-cols-2 gap-4">
                             <div className="space-y-2">
                                 <Label htmlFor="name">Nama Produk</Label>
                                 <Input id="name" name="name" value={productForm.name} onChange={handleProductFormChange} required />
@@ -445,7 +445,7 @@ const EditProductPage = () => {
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div className="space-y-2">
                                 <Label htmlFor="stock">Stock</Label>
                                 <Input id="stock" name="stock" type="number" value={productForm.stock} onChange={handleProductFormChange} onWheel={handleInputWheel} required />

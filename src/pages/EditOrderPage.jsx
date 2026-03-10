@@ -364,7 +364,7 @@ const EditOrderPage = () => {
         <CardContent className="p-6 space-y-6">
           <form onSubmit={handleEditFormSubmit} className="space-y-6">
             
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-1 sm:grid-cols-2">
                 <div className="space-y-2">
                     <Label htmlFor="customer_id" className="text-xs  font-semibold text-gray-500">Customer</Label>
                     <Select value={editForm.customer_id} onValueChange={(val) => setEditForm({ ...editForm, customer_id: val })} disabled={true}>
@@ -410,7 +410,7 @@ const EditOrderPage = () => {
 
             <div className="space-y-2">
               <Label className="text-xs  font-semibold text-gray-500">Petugas / Kurir</Label>
-              <div className="grid grid-cols-2 gap-3 bg-gray-50 p-3 rounded-lg border border-gray-100">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-gray-50 p-3 rounded-lg border border-gray-100">
                 {couriers.map((courier) => (
                   <div key={courier.id} className="flex items-center space-x-2">
                     <Checkbox
@@ -451,7 +451,7 @@ const EditOrderPage = () => {
                             <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                         </Button>
                     </PopoverTrigger>
-                    <PopoverContent className="w-[300px] p-0" align="start">
+                    <PopoverContent className="w-full md:w-[300px] p-0" align="start">
                         <Command>
                             <CommandInput placeholder="Cari produk..." />
                             <CommandList>

@@ -13,7 +13,7 @@ import { Button } from '@/components/ui/button';
 import { toast } from 'react-hot-toast';
 import AddUserForm from '@/components/AddUserForm';
 import EditUserForm from '@/components/EditUserForm'; 
-import { Loader2, Users, CalendarCheck, Pencil, Trash2, Phone, CreditCard, Banknote, ShieldCheck, UserCog, Lock, Unlock } from 'lucide-react';
+import { Loader2, Users, CalendarCheck, Pencil, Trash2, Phone, CreditCard, Banknote, ShieldCheck, UserCog, Lock, Unlock, Plus } from 'lucide-react';
 import { Switch } from '@/components/ui/switch'; 
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'; 
 import SubscriptionExtensionForm from './SubscriptionExtensionForm';

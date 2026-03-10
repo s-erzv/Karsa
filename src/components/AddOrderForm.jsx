@@ -109,6 +109,18 @@ const AddOrderForm = ({ onOrderSuccess, isQuickOrderMode = false }) => {
     else submitOrder(type, false);
   };
 
+  const handleEditClick = (idx) => {
+    setTempItem(orderItems[idx]);
+    setEditingIndex(idx);
+  };
+
+  const handleSaveEdit = (idx) => {
+    const newItems = [...orderItems];
+    newItems[idx] = { ...tempItem, qty: parseFloat(tempItem.qty) || 1 };
+    setOrderItems(newItems);
+    setEditingIndex(-1);
+  };
+
   const total = orderItems.reduce((s, i) => s + (i.qty * i.price), 0) + (parseFloat(orderForm.transport_cost) || 0);
 
   if (loading && !customers.length) return <div className="py-24 flex justify-center"><Loader2 className="h-10 w-10 animate-spin text-primary" /></div>;

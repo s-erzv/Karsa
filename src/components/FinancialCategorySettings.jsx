@@ -142,6 +142,29 @@ const FinancialCategorySettings = () => {
     } catch (e) { toast.error(e.message); } finally { setIsSubmitting(false); }
   };
 
+  const handleOpenSubModal = (catId, sub = null) => {
+    setSelectedParentId(catId);
+    if (sub) {
+      setEditingSub(sub);
+      setSubFormData({ name: sub.name });
+    } else {
+      setEditingSub(null);
+      setSubFormData({ name: '' });
+    }
+    setIsSubModalOpen(true);
+  };
+
+  const handleDeleteSubcategory = async (id) => {
+    if (!confirm('Remove this sub-account?')) return;
+    try {
+      await supabase.from('financial_subcategories').delete().eq('id', id);
+      toast.success('Sub-account removed.');
+      fetchCategories();
+    } catch (e) {
+      toast.error('Failed to remove sub-account.');
+    }
+  };
+
   const handleSync = async () => {
     setSyncing(true); const tid = toast.loading('Initializing standard ledger structure...');
     try {

@@ -86,7 +86,7 @@ const CourierDashboardContainer = () => {
                 <Card className="p-2 border-0 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.05)] bg-white/70 backdrop-blur-xl rounded-2xl flex items-center gap-4 px-4 h-14">
                     <span className="text-xs font-bold text-slate-400 uppercase tracking-widest whitespace-nowrap">View for:</span>
                     <Select onValueChange={handleUserChange} value={selectedUserId || ''}>
-                        <SelectTrigger className="w-[200px] border-0 bg-transparent shadow-none font-bold text-slate-900 focus:ring-0">
+                        <SelectTrigger className="w-full md:w-[200px] border-0 bg-transparent shadow-none font-bold text-slate-900 focus:ring-0">
                             <SelectValue placeholder="Select Staff" />
                         </SelectTrigger>
                         <SelectContent className="rounded-2xl border-slate-100 shadow-2xl p-2">

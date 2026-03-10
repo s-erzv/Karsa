@@ -407,7 +407,7 @@ const SalaryAndBonusPage = () => {
                   <Select value={item.type} onValueChange={(v) => {
                     const n = [...additionalItems]; n[index].type = v; setAdditionalItems(n);
                   }}>
-                    <SelectTrigger className="w-[110px]"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="w-full md:w-[110px]"><SelectValue /></SelectTrigger>
                     <SelectContent><SelectItem value="Addan">(+)</SelectItem><SelectItem value="Potongan">(-)</SelectItem></SelectContent>
                   </Select>
                   <Input className="w-full sm:w-[130px]" type="number" placeholder="Rp" value={item.amount} onChange={(e) => {

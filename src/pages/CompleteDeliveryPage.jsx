@@ -739,7 +739,7 @@ useEffect(() => {
               <p className="text-sm text-[#f97316]">{order.customers?.address}</p>
             </div>
             <Separator />
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <Label className="text-xs text-muted-foreground">Total Tagihan Baru</Label>
                 <p className="font-semibold text-base text-green-600">{formatCurrency(newGrandTotal)}</p>
@@ -770,7 +770,7 @@ useEffect(() => {
           <CardContent className="grid gap-4 p-4 pt-0">
             <div className="space-y-3">
               <Label className="text-sm font-semibold text-[#f97316]">Siapa yang mengirim pesanan ini?</Label>
-              <div className="grid grid-cols-2 gap-2 bg-gray-50 p-3 rounded-lg border border-gray-200">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-gray-50 p-3 rounded-lg border border-gray-200">
                 {allCompanyStaff.map((staff) => (
                   <div key={staff.id} className="flex items-center space-x-2">
                     <Checkbox 

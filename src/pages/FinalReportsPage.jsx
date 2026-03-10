@@ -304,7 +304,7 @@ const FinalReportsPage = () => {
                                 <span>{formatCurrency(netProfit)}</span>
                             </div>
 
-                            <div className="mt-10 grid grid-cols-2 gap-4">
+                            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 {metrikKinerja.map(m => (
                                     <div key={m.label} className="p-4 bg-gray-50 rounded-xl border border-gray-200 group hover:border-orange-400 transition-all">
                                         <p className="text-[10px] text-gray-400 font-semibold  ">{m.label}</p>
@@ -330,7 +330,7 @@ const FinalReportsPage = () => {
                                     MENGEDIT DATA PERIODE {startDate}
                                 </div>
                             )}
-                            <div className="grid grid-cols-2 gap-3">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div className="space-y-1"><Label className="text-[10px] font-semibold">Mulai</Label><Input type="date" value={startDate} onChange={e => setStartDate(e.target.value)} className="h-9 text-xs shadow-sm" /></div>
                                 <div className="space-y-1"><Label className="text-[10px] font-semibold">Selesai</Label><Input type="date" value={endDate} onChange={e => setEndDate(e.target.value)} className="h-9 text-xs shadow-sm" /></div>
                             </div>
@@ -359,7 +359,7 @@ const FinalReportsPage = () => {
                                                             </div>
                                                             {!item.isCollapsed && (
                                                                 <div className="p-3 pt-0 space-y-3 border-t bg-gray-50/30">
-                                                                    <div className="grid grid-cols-2 gap-2 pt-3">
+                                                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-3">
                                                                         <div className="space-y-1">
                                                                             <Label className="text-[9px]  font-semibold">Jenis</Label>
                                                                             <Select value={item.type} onValueChange={(v) => { const n = [...manualItems]; n[index].type = v; setManualItems(n); }}>

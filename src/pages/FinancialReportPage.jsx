@@ -60,6 +60,7 @@ import { saveAs } from 'file-saver';
 import CryptoJS from 'crypto-js';
 import AddPaymentModal from '@/components/AddPaymentModal';
 import { format } from 'date-fns';
+import { cn } from '@/lib/utils';
 
 const ENCRYPTION_KEY = import.meta.env.VITE_ENCRYPTION_KEY || 'fallback-key-proyek-rahasia';
 const SUPABASE_PROJECT_REF = 'wzmgcainyratlwxttdau';
@@ -441,11 +442,11 @@ const FinancialReportPage = () => {
         <DialogContent className="sm:max-w-xl rounded-[2.5rem] border-0 shadow-2xl p-10 bg-white/90 backdrop-blur-xl">
             <DialogHeader className="mb-6"><DialogTitle className="text-2xl font-black text-slate-900 flex items-center gap-3"><ArrowRightLeft className="h-7 w-7 text-primary" /> Internal Liquidity Transfer</DialogTitle></DialogHeader>
             <form onSubmit={handleTransfer} className="space-y-8">
-                <div className="grid grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="space-y-2"><Label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Source</Label><Select value={transferForm.from_method_id} onValueChange={v => setTransferForm(p => ({ ...p, from_method_id: v }))} required><SelectTrigger className="h-12 bg-slate-50 border-slate-100 rounded-xl font-bold"><SelectValue placeholder="Origin" /></SelectTrigger><SelectContent className="rounded-xl">{paymentMethods.map(m => <SelectItem key={m.id} value={m.id} className="rounded-lg">{m.method_name}</SelectItem>)}</SelectContent></Select></div>
                   <div className="space-y-2"><Label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Destination</Label><Select value={transferForm.to_method_id} onValueChange={v => setTransferForm(p => ({ ...p, to_method_id: v }))} required><SelectTrigger className="h-12 bg-slate-50 border-slate-100 rounded-xl font-bold"><SelectValue placeholder="Target" /></SelectTrigger><SelectContent className="rounded-xl">{allMethods.map(m => <SelectItem key={m.id} value={m.id} className="rounded-lg">{m.method_name}</SelectItem>)}</SelectContent></Select></div>
                 </div>
-                <div className="grid grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="space-y-2"><Label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Principal</Label><Input type="number" value={transferForm.amount} onChange={e => setTransferForm(p => ({ ...p, amount: e.target.value }))} className="h-12 bg-slate-50 border-slate-100 rounded-xl font-black text-lg" required /></div>
                   <div className="space-y-2"><Label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Processing Fee</Label><Input type="number" value={transferForm.admin_fee} onChange={e => setTransferForm(p => ({ ...p, admin_fee: e.target.value }))} className="h-12 bg-slate-50 border-slate-100 rounded-xl font-bold" /></div> 
                 </div>

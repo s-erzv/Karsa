@@ -13,7 +13,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { toast } from 'react-hot-toast';
-import { Loader2, Trash2, Pencil, ShoppingBag, Plus, Phone, MapPin, User } from 'lucide-react';
+import { Loader2, Trash2, Pencil, ShoppingBag, Plus, Phone, MapPin, User as UserIcon } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -105,7 +105,7 @@ const SupplierModal = ({ open, onOpenChange, onSuppliersUpdated }) => {
                             <TableRow><TableCell colSpan={4} className="py-20 text-center text-slate-300 font-medium italic">No supply partners registered yet.</TableCell></TableRow>
                         ) : suppliers.map(s => (
                             <TableRow key={s.id} className="h-20 border-b border-slate-50 last:border-0 hover:bg-slate-50/30 transition-all">
-                                <TableCell className="pl-8"><div className="flex items-center gap-3"><div className="h-10 w-10 bg-slate-100 rounded-xl flex items-center justify-center text-slate-400"><User className="h-5 w-5" /></div><p className="font-black text-slate-900 text-sm tracking-tight">{s.name}</p></div></TableCell>
+                                <TableCell className="pl-8"><div className="flex items-center gap-3"><div className="h-10 w-10 bg-slate-100 rounded-xl flex items-center justify-center text-slate-400"><UserIcon className="h-5 w-5" /></div><p className="font-black text-slate-900 text-sm tracking-tight">{s.name}</p></div></TableCell>
                                 <TableCell><div className="flex items-center gap-2 text-xs font-bold text-slate-500"><Phone className="h-3 w-3 text-primary" /> {s.phone || 'N/A'}</div></TableCell>
                                 <TableCell><div className="flex items-center gap-2 text-xs font-medium text-slate-400"><MapPin className="h-3 w-3 text-slate-300" /> {s.location || 'Unknown'}</div></TableCell>
                                 <TableCell className="pr-8 text-right"><div className="flex justify-end gap-2"><Button variant="ghost" size="icon" onClick={() => { setCurrentSupplier(s); setNewSupplierForm({ name: s.name, phone: s.phone || '', location: s.location || '' }); }} className="h-10 w-10 text-slate-400 hover:text-primary hover:bg-orange-50 rounded-xl transition-all"><Pencil className="h-4 w-4" /></Button><Button variant="ghost" size="icon" onClick={() => handleDelete(s.id)} className="h-10 w-10 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-xl transition-all"><Trash2 className="h-4 w-4" /></Button></div></TableCell>

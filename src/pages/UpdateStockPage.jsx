@@ -50,7 +50,7 @@ const DailyStockMovementModal = ({ isOpen, onClose, record, productMap }) => {
     const [loading, setLoading] = useState(true);
 
     const fetchMovementDetails = useCallback(async () => {
-        if (!record || !companyId) return;
+        if (!record || !record.date || !companyId) return;
         setLoading(true);
         try {
             const { data, error } = await supabase
@@ -82,7 +82,7 @@ const DailyStockMovementModal = ({ isOpen, onClose, record, productMap }) => {
                 <DialogHeader className="mb-6">
                     <DialogTitle className="text-2xl font-bold text-slate-900 flex items-center gap-3">
                         <div className="p-2 bg-orange-50 rounded-xl text-primary"><History className="h-5 w-5" /></div>
-                        Stock Logs: {format(new Date(record?.date), 'MMM d, yyyy')}
+                        Stock Logs: {record?.date ? format(new Date(record.date), 'MMM d, yyyy') : 'Unknown Date'}
                     </DialogTitle>
                 </DialogHeader>
                 <div className="max-h-[60vh] overflow-y-auto pr-2 custom-scrollbar">

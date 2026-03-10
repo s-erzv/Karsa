@@ -27,12 +27,15 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { toast } from 'react-hot-toast';
-import { Loader2, Plus, Trash, Eye, FileText, Calendar, User, CreditCard, CheckCircle, Clock, AlertCircle, Send, Pencil, Trash2, TrendingDown } from 'lucide-react';
+import { Loader2, Plus, Trash, Eye, FileText, Calendar, User as UserIcon, CreditCard, CheckCircle, Clock, AlertCircle, Send, Pencil, Trash2, TrendingDown } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { motion, AnimatePresence } from 'framer-motion';
 import { format } from 'date-fns';
+import { cn } from '@/lib/utils';
+import { Badge } from '@/components/ui/badge';
+import { PiggyBank } from 'lucide-react';
 
 const formatCurrency = (amount) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(amount);
 
@@ -97,6 +100,14 @@ const ExpenseReportsPage = () => {
       if (!res.ok) throw new Error(await res.text());
       toast.success('Report submitted!'); setExpenseItems([{ type: 'bensin', description: '', amount: '' }]); setSubmitterId(''); setPaymentTo(''); setPaymentMethod(''); fetchData();
     } catch (e) { toast.error(e.message); } finally { setIsSubmitting(false); }
+  };
+
+  const handleOpenPaymentModal = (report) => {
+    setSelectedReport(report);
+    setNewPaymentAmount(report.remaining_due || '');
+    setNewPaymentMethodId('');
+    setAdminFee(0);
+    setIsRecordPaymentModalOpen(true);
   };
 
   const handleUpdate = async (e) => {
@@ -179,7 +190,7 @@ const ExpenseReportsPage = () => {
               </div>
             </Card>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-1 sm:grid-cols-2 gap-8">
               <div className="space-y-2"><Label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Staff Member</Label><Select value={submitterId} onValueChange={setSubmitterId} required><SelectTrigger className="h-12 bg-slate-50 border-slate-100 rounded-xl font-bold"><SelectValue placeholder="Select Submitter" /></SelectTrigger><SelectContent className="rounded-xl">{employees.map(e => <SelectItem key={e.id} value={e.id} className="rounded-lg">{e.full_name}</SelectItem>)}</SelectContent></Select></div>
               <div className="space-y-2"><Label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Preferred Method</Label><Select value={paymentMethod} onValueChange={v => { setPaymentMethod(v); setPaymentTo(v === 'transfer' ? (currentSubmitter?.rekening || '') : ''); }} disabled={!submitterId} required><SelectTrigger className="h-12 bg-slate-50 border-slate-100 rounded-xl font-bold"><SelectValue placeholder="Select Method" /></SelectTrigger><SelectContent className="rounded-xl"><SelectItem value="cash" className="rounded-lg">Cash</SelectItem><SelectItem value="transfer" disabled={!currentSubmitter?.rekening} className="rounded-lg">Transfer ({currentSubmitter?.rekening || 'No details'})</SelectItem></SelectContent></Select></div>
             </div>
@@ -195,18 +206,18 @@ const ExpenseReportsPage = () => {
         </CardHeader>
         <CardContent className="p-8">
           <Tabs defaultValue="pending" className="space-y-8">
-            <TabsList className="bg-slate-100/50 p-1 rounded-2xl h-14 w-full sm:w-fit grid grid-cols-2">
+            <TabsList className="bg-slate-100/50 p-1 rounded-2xl h-14 w-full sm:w-fit grid grid-cols-1 sm:grid-cols-2">
               <TabsTrigger value="pending" className="rounded-xl px-8 font-bold text-xs uppercase tracking-widest text-slate-400 data-[state=active]:bg-white data-[state=active]:text-slate-900 transition-all">Pending ({pending.length})</TabsTrigger>
               <TabsTrigger value="paid" className="rounded-xl px-8 font-bold text-xs uppercase tracking-widest text-slate-400 data-[state=active]:bg-white data-[state=active]:text-slate-900 transition-all">Settled ({paid.length})</TabsTrigger>
             </TabsList>
             <AnimatePresence mode="wait">
-              <TabsContent value="pending" className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <TabsContent value="pending" className="grid grid-cols-1 lg:grid-cols-1 sm:grid-cols-2 gap-6">
                 {!pending.length ? <div className="col-span-full py-24 text-center text-slate-300 font-medium italic">No pending claims.</div> : pending.map(r => (
                   <motion.div key={r.id} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}>
                     <Card onClick={() => { setSelectedReport(r); setIsDetailsModalOpen(true); }} className="border-slate-100 hover:border-primary shadow-lg hover:shadow-xl transition-all cursor-pointer rounded-[2rem] p-6 relative overflow-hidden group">
                       <div className="absolute top-0 right-0 w-2 h-full bg-amber-400"></div>
                       <div className="flex justify-between items-start mb-4">
-                        <div className="space-y-1"><p className="text-2xl font-black text-slate-900 tracking-tight">{formatCurrency(r.total_amount)}</p><div className="flex items-center gap-2 text-[10px] font-bold text-slate-400 uppercase tracking-tighter"><User className="h-3 w-3" /> {r.user?.full_name}</div></div>
+                        <div className="space-y-1"><p className="text-2xl font-black text-slate-900 tracking-tight">{formatCurrency(r.total_amount)}</p><div className="flex items-center gap-2 text-[10px] font-bold text-slate-400 uppercase tracking-tighter"><UserIcon className="h-3 w-3" /> {r.user?.full_name}</div></div>
                         <Badge className={cn("border-0 px-2.5 py-1 text-[9px] font-bold uppercase tracking-widest", r.payment_status === 'partial' ? "bg-amber-100 text-amber-700" : "bg-slate-100 text-slate-500")}>{r.payment_status}</Badge>
                       </div>
                       <div className="space-y-3 pt-4 border-t border-slate-50">
@@ -221,13 +232,13 @@ const ExpenseReportsPage = () => {
                   </motion.div>
                 ))}
               </TabsContent>
-              <TabsContent value="paid" className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <TabsContent value="paid" className="grid grid-cols-1 lg:grid-cols-1 sm:grid-cols-2 gap-6">
                 {!paid.length ? <div className="col-span-full py-24 text-center text-slate-300 font-medium italic">No settled claims.</div> : paid.map(r => (
                   <motion.div key={r.id} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}>
                     <Card onClick={() => { setSelectedReport(r); setIsDetailsModalOpen(true); }} className="border-slate-100 hover:border-emerald-500 shadow-lg hover:shadow-xl transition-all cursor-pointer rounded-[2rem] p-6 relative overflow-hidden group">
                       <div className="absolute top-0 right-0 w-2 h-full bg-emerald-500"></div>
                       <div className="flex justify-between items-start mb-4">
-                        <div className="space-y-1"><p className="text-2xl font-black text-slate-900 tracking-tight">{formatCurrency(r.total_amount)}</p><div className="flex items-center gap-2 text-[10px] font-bold text-slate-400 uppercase tracking-tighter"><User className="h-3 w-3" /> {r.user?.full_name}</div></div>
+                        <div className="space-y-1"><p className="text-2xl font-black text-slate-900 tracking-tight">{formatCurrency(r.total_amount)}</p><div className="flex items-center gap-2 text-[10px] font-bold text-slate-400 uppercase tracking-tighter"><UserIcon className="h-3 w-3" /> {r.user?.full_name}</div></div>
                         <Badge className="bg-emerald-100 text-emerald-700 border-0 px-2.5 py-1 text-[9px] font-bold uppercase tracking-widest">Settled</Badge>
                       </div>
                       <div className="flex justify-end gap-2 mt-6">
@@ -262,7 +273,7 @@ const ExpenseReportsPage = () => {
             {selectedReport.payment_transactions.length > 0 && (
                 <div className="p-8 bg-slate-900 text-white rounded-[2.5rem] space-y-6">
                     <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Settlement Ledger</p>
-                    <div className="space-y-4">{selectedReport.payment_transactions.map(t => (<div key={t.id} className="flex justify-between items-center border-b border-white/5 pb-4 last:border-0 last:pb-0"><div className="space-y-0.5"><p className="text-xs font-bold">{format(new Date(t.transaction_date), 'MMM d, yyyy')}</p><p className="text-[10px] font-medium text-slate-500 italic truncate max-w-[250px]">{t.description}</p></div><p className="font-black text-emerald-400">{formatCurrency(t.amount)}</p></div>))}</div>
+                    <div className="space-y-4">{selectedReport.payment_transactions.map(t => (<div key={t.id} className="flex justify-between items-center border-b border-white/5 pb-4 last:border-0 last:pb-0"><div className="space-y-0.5"><p className="text-xs font-bold">{format(new Date(t.transaction_date), 'MMM d, yyyy')}</p><p className="text-[10px] font-medium text-slate-500 italic truncate max-w-full md:w-[250px]">{t.description}</p></div><p className="font-black text-emerald-400">{formatCurrency(t.amount)}</p></div>))}</div>
                     <Separator className="bg-white/5" /><div className="flex justify-between items-center text-lg font-black"><span>Outstanding Balance</span><span className="text-rose-400">{formatCurrency(selectedReport.remaining_due)}</span></div>
                 </div>
             )}
@@ -270,7 +281,7 @@ const ExpenseReportsPage = () => {
                 <div className="mt-10 flex flex-col sm:flex-row gap-4">
                     <Button className="h-14 bg-emerald-500 hover:bg-emerald-600 text-white font-black text-lg rounded-2xl flex-1 shadow-xl shadow-emerald-100" onClick={() => { 
                         if (adminPhone) {
-                            const msg = `Hi Admin, reimbursement request for ${selectedReport.user?.full_name} (${formatDateString(selectedReport.report_date)}) total ${formatCurrency(selectedReport.remaining_due)} to account ${selectedReport.user?.rekening || '-'}.`;
+                            const msg = `Hi Admin, reimbursement request for ${selectedReport.user?.full_name} (${format(new Date(selectedReport.report_date), 'MMM d, yyyy')}) total ${formatCurrency(selectedReport.remaining_due)} to account ${selectedReport.user?.rekening || '-'}.`;
                             window.open(`https://api.whatsapp.com/send?phone=${adminPhone}&text=${encodeURIComponent(msg)}`, '_blank');
                         } else toast.error("Admin phone not set.");
                     }}><Send className="h-5 w-5 mr-3" /> Wire & WhatsApp</Button>
@@ -287,7 +298,7 @@ const ExpenseReportsPage = () => {
               <form onSubmit={handleRecordPayment} className="space-y-8">
                   <div className="space-y-1"><Label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Total Liability</Label><p className="text-2xl font-black text-rose-500 tracking-tight">{formatCurrency(selectedReport?.remaining_due)}</p></div>
                   <Separator className="bg-slate-50" />
-                  <div className="grid grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2"><Label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Principal Pay</Label><Input type="number" value={newPaymentAmount} onChange={e => setNewPaymentAmount(e.target.value)} className="h-12 bg-slate-50 border-slate-100 rounded-xl font-black text-lg" max={selectedReport?.remaining_due} required /></div>
                     <div className="space-y-2"><Label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Bank Fee</Label><Input type="number" value={adminFee} onChange={e => setAdminFee(e.target.value)} className="h-12 bg-slate-50 border-slate-100 rounded-xl font-bold" /></div>
                   </div>

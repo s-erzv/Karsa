@@ -351,7 +351,7 @@ const UserManagementPage = () => {
                       onValueChange={setSelectedCompanyId}
                       disabled={loadingCompanies}
                   >
-                      <SelectTrigger className="w-[250px]">
+                      <SelectTrigger className="w-full md:w-[250px]">
                           <SelectValue placeholder="Pilih Perusahaan" />
                       </SelectTrigger>
                       <SelectContent>
@@ -391,7 +391,7 @@ const UserManagementPage = () => {
                               onValueChange={(newRole) => handleRoleChange(user.id, newRole)}
                               disabled={user.id === session.user.id || user.role === 'super_admin' || user.role === 'admin'}
                             >
-                              <SelectTrigger className="w-[160px]">
+                              <SelectTrigger className="w-full md:w-[160px]">
                                 <SelectValue placeholder="Pilih Peran" />
                               </SelectTrigger>
                               <SelectContent>

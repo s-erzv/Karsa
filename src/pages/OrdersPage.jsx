@@ -59,7 +59,7 @@ const getStatusBadge = (status) => {
     'completed': { label: 'Settled', className: 'bg-emerald-500 text-white shadow-sm', icon: CheckCircle2 }
   };
   const c = config[status] || config.draft;
-  return <Badge className={cn("gap-1.5 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider border-0 shadow-sm", c.className)}><c.icon className="h-3 w-3" />{c.label}</Badge>;
+  return <Badge className={cn("gap-1.5 px-2.5 py-1 text-[9px] font-medium uppercase tracking-wider border-0 shadow-sm", c.className)}><c.icon className="h-3 w-3" />{c.label}</Badge>;
 };
 
 const getPaymentBadge = (status) => {
@@ -70,7 +70,7 @@ const getPaymentBadge = (status) => {
     'pending': { label: 'Unpaid', className: 'bg-rose-500 text-white' }
   };
   const c = config[(status || 'unpaid').toLowerCase()] || config.unpaid;
-  return <Badge className={cn("gap-1.5 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider border-0 shadow-sm", c.className)}>{c.label}</Badge>;
+  return <Badge className={cn("gap-1.5 px-2.5 py-1 text-[9px] font-medium uppercase tracking-wider border-0 shadow-sm", c.className)}>{c.label}</Badge>;
 };
 
 const OrdersPage = () => {
@@ -150,14 +150,14 @@ const OrdersPage = () => {
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="container mx-auto p-4 md:p-8 max-w-7xl space-y-10 font-sans">
       <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6">
         <div className="space-y-1">
-          <h1 className="text-3xl font-black text-slate-900 tracking-tight flex items-center gap-3"><ListOrdered className="h-8 w-8 text-primary" /> Order Manifest</h1>
+          <h1 className="text-3xl font-semibold text-slate-900 tracking-tight flex items-center gap-3"><ListOrdered className="h-8 w-8 text-primary" /> Order Manifest</h1>
           <p className="text-sm font-medium text-slate-400">Streamline logistics, invoicing, and receivable tracking.</p>
         </div>
         <div className="flex flex-wrap gap-3 w-full xl:w-auto">
-          <Button onClick={() => setIsFilterModalOpen(true)} variant="ghost" className="h-12 bg-slate-50 text-slate-600 font-bold px-6 rounded-xl border border-slate-100 hover:bg-slate-100 transition-all shadow-sm"><Filter className="h-4 w-4 mr-2" /> Scoping</Button>
-          <Button onClick={handleExportExcel} variant="ghost" className="h-12 bg-slate-50 text-slate-600 font-bold px-6 rounded-xl border border-slate-100 hover:bg-slate-100 transition-all shadow-sm"><Download className="h-4 w-4 mr-2" /> Manifest</Button>
-          <Button onClick={() => navigate('/quick-order')} className="h-12 bg-slate-900 text-white font-bold rounded-xl px-8 shadow-xl shadow-slate-200 hover:bg-slate-800 transition-all"><Zap className="h-4 w-4 mr-2" /> Direct Entry</Button>
-          <Button onClick={() => navigate('/orders/add')} className="h-12 bg-primary text-white font-black rounded-xl px-8 shadow-xl shadow-orange-100 hover:bg-primary/90 transition-all"><Plus className="h-4 w-4 mr-2" /> New Request</Button>
+          <Button onClick={() => setIsFilterModalOpen(true)} variant="ghost" className="h-12 bg-slate-50 text-slate-600 font-medium px-6 rounded-xl border border-slate-100 hover:bg-slate-100 transition-all shadow-sm"><Filter className="h-4 w-4 mr-2" /> Scoping</Button>
+          <Button onClick={handleExportExcel} variant="ghost" className="h-12 bg-slate-50 text-slate-600 font-medium px-6 rounded-xl border border-slate-100 hover:bg-slate-100 transition-all shadow-sm"><Download className="h-4 w-4 mr-2" /> Manifest</Button>
+          <Button onClick={() => navigate('/quick-order')} className="h-12 bg-slate-900 text-white font-medium rounded-xl px-8 shadow-xl shadow-slate-200 hover:bg-slate-800 transition-all"><Zap className="h-4 w-4 mr-2" /> Direct Entry</Button>
+          <Button onClick={() => navigate('/orders/add')} className="h-12 bg-primary text-white font-semibold rounded-xl px-8 shadow-xl shadow-orange-100 hover:bg-primary/90 transition-all"><Plus className="h-4 w-4 mr-2" /> New Request</Button>
         </div>
       </div>
 
@@ -167,13 +167,13 @@ const OrdersPage = () => {
             <Table>
               <TableHeader className="bg-slate-50/50 h-14">
                 <TableRow className="border-0">
-                  <TableHead className="pl-10 text-[10px] font-bold uppercase tracking-widest text-slate-400">Registry</TableHead>
-                  <TableHead className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Consignee</TableHead>
-                  <TableHead className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Timeline</TableHead>
-                  <TableHead className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Workflow</TableHead>
-                  <TableHead className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Ledger</TableHead>
-                  <TableHead className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Gross Total</TableHead>
-                  <TableHead className="pr-10 text-right text-[10px] font-bold uppercase tracking-widest text-slate-400">Manage</TableHead>
+                  <TableHead className="pl-10 text-[10px] font-medium uppercase tracking-widest text-slate-400">Registry</TableHead>
+                  <TableHead className="text-[10px] font-medium uppercase tracking-widest text-slate-400">Consignee</TableHead>
+                  <TableHead className="text-[10px] font-medium uppercase tracking-widest text-slate-400">Timeline</TableHead>
+                  <TableHead className="text-[10px] font-medium uppercase tracking-widest text-slate-400">Workflow</TableHead>
+                  <TableHead className="text-[10px] font-medium uppercase tracking-widest text-slate-400">Ledger</TableHead>
+                  <TableHead className="text-[10px] font-medium uppercase tracking-widest text-slate-400">Gross Total</TableHead>
+                  <TableHead className="pr-10 text-right text-[10px] font-medium uppercase tracking-widest text-slate-400">Manage</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -183,22 +183,22 @@ const OrdersPage = () => {
                   <TableRow><TableCell colSpan={7} className="py-24 text-center text-slate-300 font-medium italic">No transactions found in this manifest.</TableCell></TableRow>
                 ) : orders.map(o => (
                   <TableRow key={o.id} className="h-24 border-b border-slate-50 last:border-0 hover:bg-slate-50/30 transition-all group" onClick={() => navigate(`/orders/${o.id}`)}>
-                    <TableCell className="pl-10 font-black text-slate-900 text-sm tracking-tight">#{o.invoice_number}</TableCell>
-                    <TableCell><div className="space-y-1"><p className="font-bold text-slate-700 text-sm leading-tight">{o.customers?.name}</p><Badge className="bg-slate-100 text-slate-400 border-0 text-[8px] font-black uppercase tracking-widest">{o.customers?.customer_status || 'REGULAR'}</Badge></div></TableCell>
-                    <TableCell className="text-xs font-bold text-slate-400 uppercase tracking-tighter">{format(new Date(o.planned_date), 'MMM d, yyyy')}</TableCell>
+                    <TableCell className="pl-10 font-semibold text-slate-900 text-sm tracking-tight">#{o.invoice_number}</TableCell>
+                    <TableCell><div className="space-y-1"><p className="font-medium text-slate-700 text-sm leading-tight">{o.customers?.name}</p><Badge className="bg-slate-100 text-slate-400 border-0 text-[8px] font-semibold uppercase tracking-widest">{o.customers?.customer_status || 'REGULAR'}</Badge></div></TableCell>
+                    <TableCell className="text-xs font-medium text-slate-400 uppercase tracking-tighter">{format(new Date(o.planned_date), 'MMM d, yyyy')}</TableCell>
                     <TableCell>{getStatusBadge(o.status)}</TableCell>
                     <TableCell>{getPaymentBadge(o.payment_status)}</TableCell>
-                    <TableCell className="font-black text-slate-900 text-sm">{formatCurrency(o.grand_total)}</TableCell>
+                    <TableCell className="font-semibold text-slate-900 text-sm">{formatCurrency(o.grand_total)}</TableCell>
                     <TableCell className="pr-10 text-right" onClick={e => e.stopPropagation()}>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild><Button variant="ghost" className="h-10 w-10 p-0 rounded-xl hover:bg-white hover:shadow-md transition-all"><MoreVertical className="h-5 w-5 text-slate-300" /></Button></DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-64 rounded-[1.5rem] p-2 border-slate-100 shadow-2xl bg-white/95 backdrop-blur-xl">
-                          <p className="text-[9px] font-bold uppercase tracking-widest text-slate-400 px-4 py-2">Lifecycle Management</p>
-                          {o.status === 'draft' && <DropdownMenuItem onClick={() => updateStatus(o, 'sent')} className="rounded-xl px-4 py-3 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer flex items-center gap-3"><TruckIcon className="h-4 w-4 text-primary" /> Dispatch Logistics</DropdownMenuItem>}
-                          {o.status === 'sent' && <DropdownMenuItem onClick={() => navigate(`/complete-delivery/${o.id}`)} className="rounded-xl px-4 py-3 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer flex items-center gap-3"><CheckCircle2 className="h-4 w-4 text-emerald-500" /> Confirm Delivery</DropdownMenuItem>}
-                          <DropdownMenuItem onClick={() => navigate(`/orders/${o.id}`)} className="rounded-xl px-4 py-3 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer flex items-center gap-3"><ExternalLink className="h-4 w-4 text-slate-400" /> Analysis Portal</DropdownMenuItem>
+                          <p className="text-[9px] font-medium uppercase tracking-widest text-slate-400 px-4 py-2">Lifecycle Management</p>
+                          {o.status === 'draft' && <DropdownMenuItem onClick={() => updateStatus(o, 'sent')} className="rounded-xl px-4 py-3 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer flex items-center gap-3"><TruckIcon className="h-4 w-4 text-primary" /> Dispatch Logistics</DropdownMenuItem>}
+                          {o.status === 'sent' && <DropdownMenuItem onClick={() => navigate(`/complete-delivery/${o.id}`)} className="rounded-xl px-4 py-3 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer flex items-center gap-3"><CheckCircle2 className="h-4 w-4 text-emerald-500" /> Confirm Delivery</DropdownMenuItem>}
+                          <DropdownMenuItem onClick={() => navigate(`/orders/${o.id}`)} className="rounded-xl px-4 py-3 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer flex items-center gap-3"><ExternalLink className="h-4 w-4 text-slate-400" /> Analysis Portal</DropdownMenuItem>
                           <DropdownMenuSeparator className="bg-slate-50 mx-2" />
-                          <DropdownMenuItem onClick={() => { if(confirm("Terminate this order?")) supabase.functions.invoke('delete-order', { method: 'DELETE', body: { orderId: o.id, companyId } }).then(fetchOrders); }} className="rounded-xl px-4 py-3 text-xs font-bold text-rose-500 hover:bg-rose-50 cursor-pointer flex items-center gap-3"><Trash2 className="h-4 w-4" /> Purge Request</DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => { if(confirm("Terminate this order?")) supabase.functions.invoke('delete-order', { method: 'DELETE', body: { orderId: o.id, companyId } }).then(fetchOrders); }} className="rounded-xl px-4 py-3 text-xs font-medium text-rose-500 hover:bg-rose-50 cursor-pointer flex items-center gap-3"><Trash2 className="h-4 w-4" /> Purge Request</DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </TableCell>
@@ -215,13 +215,13 @@ const OrdersPage = () => {
 
       <Dialog open={isFilterModalOpen} onOpenChange={setIsFilterModalOpen}>
         <DialogContent className="max-w-md p-10 rounded-[3rem] border-0 shadow-2xl bg-white/95 backdrop-blur-xl">
-          <DialogHeader className="mb-8"><DialogTitle className="text-3xl font-black text-slate-900 tracking-tight flex items-center gap-4"><div className="p-3 bg-slate-900 text-white rounded-2xl shadow-lg"><Filter className="h-6 w-6" /></div> Scoping Engine</DialogTitle></DialogHeader>
+          <DialogHeader className="mb-8"><DialogTitle className="text-3xl font-semibold text-slate-900 tracking-tight flex items-center gap-4"><div className="p-3 bg-slate-900 text-white rounded-2xl shadow-lg"><Filter className="h-6 w-6" /></div> Scoping Engine</DialogTitle></DialogHeader>
           <div className="space-y-6 py-2">
-            <div className="space-y-2"><Label className="text-[10px] font-bold uppercase tracking-widest text-slate-400 ml-2">Workflow Progress</Label><Select value={statusFilter} onValueChange={setStatusFilter}><SelectTrigger className="h-12 bg-slate-50 border-slate-100 rounded-xl font-bold"><SelectValue /></SelectTrigger><SelectContent className="rounded-xl"><SelectItem value="all">All States</SelectItem><SelectItem value="draft">Pending</SelectItem><SelectItem value="sent">Dispatch</SelectItem><SelectItem value="completed">Settled</SelectItem></SelectContent></Select></div>
-            <div className="space-y-2"><Label className="text-[10px] font-bold uppercase tracking-widest text-slate-400 ml-2">Ledger Status</Label><Select value={paymentStatusFilter} onValueChange={setPaymentStatusFilter}><SelectTrigger className="h-12 bg-slate-50 border-slate-100 rounded-xl font-bold"><SelectValue /></SelectTrigger><SelectContent className="rounded-xl"><SelectItem value="all">All Tiers</SelectItem><SelectItem value="paid">Paid</SelectItem><SelectItem value="partial">Partial</SelectItem><SelectItem value="unpaid">Outstanding</SelectItem></SelectContent></Select></div>
-            <div className="grid grid-cols-2 gap-4"><div className="space-y-2"><Label className="text-[10px] font-bold uppercase tracking-widest text-slate-400 ml-2">From Date</Label><Input type="date" value={plannedDateStart} onChange={e => setPlannedDateStart(e.target.value)} className="h-12 bg-slate-50 border-slate-100 rounded-xl font-bold" /></div><div className="space-y-2"><Label className="text-[10px] font-bold uppercase tracking-widest text-slate-400 ml-2">To Date</Label><Input type="date" value={plannedDateEnd} onChange={e => setPlannedDateEnd(e.target.value)} className="h-12 bg-slate-50 border-slate-100 rounded-xl font-bold" /></div></div>
+            <div className="space-y-2"><Label className="text-[10px] font-medium uppercase tracking-widest text-slate-400 ml-2">Workflow Progress</Label><Select value={statusFilter} onValueChange={setStatusFilter}><SelectTrigger className="h-12 bg-slate-50 border-slate-100 rounded-xl font-medium"><SelectValue /></SelectTrigger><SelectContent className="rounded-xl"><SelectItem value="all">All States</SelectItem><SelectItem value="draft">Pending</SelectItem><SelectItem value="sent">Dispatch</SelectItem><SelectItem value="completed">Settled</SelectItem></SelectContent></Select></div>
+            <div className="space-y-2"><Label className="text-[10px] font-medium uppercase tracking-widest text-slate-400 ml-2">Ledger Status</Label><Select value={paymentStatusFilter} onValueChange={setPaymentStatusFilter}><SelectTrigger className="h-12 bg-slate-50 border-slate-100 rounded-xl font-medium"><SelectValue /></SelectTrigger><SelectContent className="rounded-xl"><SelectItem value="all">All Tiers</SelectItem><SelectItem value="paid">Paid</SelectItem><SelectItem value="partial">Partial</SelectItem><SelectItem value="unpaid">Outstanding</SelectItem></SelectContent></Select></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4"><div className="space-y-2"><Label className="text-[10px] font-medium uppercase tracking-widest text-slate-400 ml-2">From Date</Label><Input type="date" value={plannedDateStart} onChange={e => setPlannedDateStart(e.target.value)} className="h-12 bg-slate-50 border-slate-100 rounded-xl font-medium" /></div><div className="space-y-2"><Label className="text-[10px] font-medium uppercase tracking-widest text-slate-400 ml-2">To Date</Label><Input type="date" value={plannedDateEnd} onChange={e => setPlannedDateEnd(e.target.value)} className="h-12 bg-slate-50 border-slate-100 rounded-xl font-medium" /></div></div>
           </div>
-          <DialogFooter className="mt-8 pt-6 border-t border-slate-50 flex gap-3"><Button variant="ghost" onClick={() => { setSearchParams({}); setIsFilterModalOpen(false); }} className="flex-1 h-12 font-bold text-slate-400 rounded-xl">Clear All</Button><Button onClick={() => { updateUrl({ status: statusFilter, payment_status: paymentStatusFilter, planned_start: plannedDateStart, planned_end: plannedDateEnd }); setIsFilterModalOpen(false); }} className="flex-[2] h-12 bg-primary text-white font-black rounded-xl shadow-lg shadow-orange-100 hover:bg-primary/90 transition-all">Apply Scoping</Button></DialogFooter>
+          <DialogFooter className="mt-8 pt-6 border-t border-slate-50 flex gap-3"><Button variant="ghost" onClick={() => { setSearchParams({}); setIsFilterModalOpen(false); }} className="flex-1 h-12 font-medium text-slate-400 rounded-xl">Clear All</Button><Button onClick={() => { setSearchParams({ status: statusFilter, payment_status: paymentStatusFilter, planned_start: plannedDateStart, planned_end: plannedDateEnd }); setIsFilterModalOpen(false); }} className="flex-[2] h-12 bg-primary text-white font-semibold rounded-xl shadow-lg shadow-orange-100 hover:bg-primary/90 transition-all">Apply Scoping</Button></DialogFooter>
         </DialogContent>
       </Dialog>
     </motion.div>

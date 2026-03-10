@@ -94,6 +94,17 @@ const CustomerStatusSettings = () => {
     } catch (e) { toast.error('Reorder failed.'); }
   };
 
+  const handleDeleteClick = async (statusName) => {
+    if (!confirm('Hapus status pelanggan ini?')) return;
+    try {
+        await supabase.from('customer_statuses').delete().eq('status_name', statusName).eq('company_id', companyId);
+        toast.success('Status dihapus.');
+        fetchStatuses(companyId);
+    } catch (e) {
+        toast.error('Gagal menghapus status.');
+    }
+  };
+
   const resetForm = () => { setCurrentStatus(null); setStatusName(''); setDefaultPercentage(''); setIsModalOpen(false); };
 
   if (authLoading || loading) return <div className="flex justify-center py-20"><Loader2 className="h-10 w-10 animate-spin text-primary" /></div>;

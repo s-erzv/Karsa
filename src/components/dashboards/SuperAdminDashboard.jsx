@@ -22,7 +22,7 @@ const SuperAdminDashboard = ({ profile, data }) => {
             <CardTitle className="flex justify-between items-center">
               <span>Stock Produk</span>
               <Select value={selectedProductId} onValueChange={setSelectedProductId}>
-                <SelectTrigger className="w-[120px]">
+                <SelectTrigger className="w-full md:w-[120px]">
                   <SelectValue placeholder="Pilih Produk" />
                 </SelectTrigger>
                 <SelectContent>

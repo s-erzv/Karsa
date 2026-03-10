@@ -172,7 +172,7 @@ const BillingAccountPage = () => {
                             value={filterStatus}
                             onValueChange={setFilterStatus}
                          >
-                            <SelectTrigger className="w-[180px]">
+                            <SelectTrigger className="w-full md:w-[180px]">
                                 <SelectValue placeholder="Filter Status" />
                             </SelectTrigger>
                             <SelectContent>

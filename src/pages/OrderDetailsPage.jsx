@@ -782,7 +782,7 @@ const [paymentsRes, methodsRes] = await Promise.all([
         <div className="lg:col-span-2 space-y-6">
             <Card className="border border-gray-200 shadow-sm transition-all hover:shadow-md">
                 <CardHeader className="p-4"><CardTitle className="text-[#f97316]">Order #{order.invoice_number || order.id.slice(0, 8)}</CardTitle><CardDescription>Rincian lengkap pesanan.</CardDescription></CardHeader>
-                <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6 p-4 pt-0">
+                <CardContent className="grid grid-cols-1 md:grid-cols-1 sm:grid-cols-2 gap-6 p-4 pt-0">
                 <div className="space-y-1"><p className="text-sm font-medium text-gray-500">Customer</p><p className="font-semibold text-base text-[#f97316]">{order.customers?.name}</p></div>
                 <div className="space-y-1"><p className="text-sm font-medium text-gray-500">Status Pengiriman</p>{getDeliveryStatusBadge(order.status)}</div>
                 <div className="space-y-1"><p className="text-sm font-medium text-gray-500">Status Pembayaran</p><Badge variant={currentPaymentStatus.variant} className={`flex items-center gap-1 font-semibold ${derivedPaymentStatus === 'unpaid' ? 'bg-red-500 hover:bg-red-500' : derivedPaymentStatus === 'paid' ? 'bg-green-500 hover:bg-green-500' : 'bg-yellow-400 hover:bg-yellow-400 text-black'}`}>{getPaymentStatusBadge(derivedPaymentStatus)}</Badge></div>
@@ -824,7 +824,7 @@ const [paymentsRes, methodsRes] = await Promise.all([
                     </div>
                     {currentDiscount > 0 && <><Separator className='!mt-4'/><div className="flex items-center justify-between"><p className="font-medium text-red-600">Diskon Diterapkan</p><div className="font-semibold text-base text-red-600">- {formatCurrency(currentDiscount)}</div></div></>}
                     <div className="flex items-center justify-between pt-2 border-t mt-2"><p className="text-lg font-semibold text-[#f97316]">Grand Total</p><p className="font-semibold text-lg text-green-600">{formatCurrency(calculatedGrandTotal)}</p></div>
-                    <div className="grid grid-cols-2 gap-4 border-t pt-4"><div><p className="text-sm text-gray-500">Total Dibayar</p><p className="font-semibold text-base text-[#f97316]">{formatCurrency(totalPaid)}</p></div><div><p className="text-sm text-gray-500">Sisa Tagihan</p><p className="font-semibold text-base text-red-500">{formatCurrency(remainingDue)}</p></div></div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t pt-4"><div><p className="text-sm text-gray-500">Total Dibayar</p><p className="font-semibold text-base text-[#f97316]">{formatCurrency(totalPaid)}</p></div><div><p className="text-sm text-gray-500">Sisa Tagihan</p><p className="font-semibold text-base text-red-500">{formatCurrency(remainingDue)}</p></div></div>
                 </CardContent>
             </Card>
 
